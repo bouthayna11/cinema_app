@@ -4,7 +4,7 @@ import Navbar from "../components/Navbar";
 import HeroBanner from "../components/HeroBanner";
 import ShowRow from "../components/ShowRow";
 import CatalogFormModal from "../components/CatalogFormModal";
-import { HERO_SHOW } from "../data/shows";
+import { HERO_SHOW } from "../data/data";
 
 export default function Home() {
   const items = useSelector((state) => state.catalog.items);

@@ -18,7 +18,6 @@ export default function Navbar() {
     return (
         <header className="navbar">
             <div className="nav-left">
-                {/* إلى بغيتي أول حرف من الاسم كـ Avatar بحال Netflix */}
                 {currentUser ? (
                     <Link to="/profile" className="avatar-badge" title={displayName}>
                         {initialLetter}
