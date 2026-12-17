@@ -8,10 +8,18 @@
 ## Key Features
 
 - **Home & Hero Showcase:** Featured hero banner (such as *Squid Game*) with quick play access, catalog creation shortcuts (*Add New Movie*, *Add New Show*), and horizontal/grid rows like *Your Next Watch* and *Movies*[cite: 1, 7].
+![home](image-1.png)
 - **Search & Filter:** Real-time search bar paired with filter pills (*All*, *Shows*, *Movies*, *Coming Soon*) and results count[cite: 9].
+![search](image-9.png)
 - **Show & Movie Details:** Dedicated detail view (`/show/:id`) displaying rating, genre/release metadata, synopsis, poster, and actions (*Play*, *Like*, *Remind Me*, *Modify*, *Delete*)[cite: 8].
 - **Catalog Management Modal:** Form modal to add new movies or shows with title, type, genre, rating, release info, poster image URL, and description[cite: 7].
-- **Authentication & Account Recovery:** Complete flows for **Login**, **Sign Up** (with security question and answer), **Forgot Password** (email lookup + security question verification), and **Reset Password**[cite: 2, 3, 4, 5, 6].
+![add show/movie](image-10.png)
+- **Authentication & Account Recovery:** Complete flows for
+**Login**, **Sign Up** (with security question and answer),
+![alt](image-2.png)
+ **Forgot Password** (email lookup + security question 
+ verification), and **Reset Password**[cite: 2, 3, 4, 5, 6].
+ ![alt text](image-11.png) ![alt text](image-5.png)![alt text](image-6.png)![alt text](image-4.png)![alt text](image-3.png)
 - **Navbar & Session State:** Fixed top navigation bar with user avatar/badge, profile link, *Logout* action when signed in, and *Login / Sign Up* links when signed out, alongside *Search*, *Home*, *Shows*, *Movies*, and *My Netflix*[cite: 1, 7, 8, 9].
 
 ## Screens Overview (From Captures)
