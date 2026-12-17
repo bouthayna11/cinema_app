@@ -1,11 +1,9 @@
-import { useNavigate } from "react-router-dom";
-
+import { useNavigate, useNavigate } from "react-router-dom";
 export default function HeroBanner({ show }) {
     const navigate = useNavigate();
-
     const handlePlayClick = () => {
-        navigate(`/show/${show.id}`);
-    };
+        navigate(`/show/${show.id}`)
+    }
 
     return (
         <section
