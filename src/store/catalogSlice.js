@@ -14,15 +14,12 @@ const catalogSlice = createSlice({
   reducers: {
     addItem: (state, action) => {
       const item = action.payload;
-
-      const type = item.type === "movie" ? "movie" : "show";
-
       const newItem = {
         id: Date.now(),
         title: item.title.trim(),
-        type,
-        badge: type === "movie" ? "MOVIE" : "SERIES",
-        category: item.category || (type === "movie" ? "movie" : "next_watch"),
+        type: item.type === "movie" ? "movie" : "show",
+        badge: item.type === "movie" ? "MOVIE" : "SERIES",
+        category: item.category || (item.type === "movie" ? "movie" : "next_watch"),
         rating: item.rating || "8.5 / 10",
         meta: item.meta || "",
         releaseInfo: item.releaseInfo || "",
@@ -34,13 +31,12 @@ const catalogSlice = createSlice({
     },
 
     updateItem: (state, action) => {
-      const { id, ...updates } = action.payload;
-
-      const item = state.items.find((item) => item.id === id);
+      const item = state.items.find((item) => item.id === action.payload.id);
 
       if (item) {
-        Object.assign(item, updates);
-
+        item.title = action.payload.title;
+        item.type = action.payload.type;
+        item.description = action.payload.description;
         item.badge = item.type === "movie" ? "MOVIE" : "SERIES";
       }
     },

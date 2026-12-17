@@ -3,6 +3,7 @@ import { createSlice } from "@reduxjs/toolkit";
 const initialState = {
   users: [],
   currentUser: null,
+  isAuthenticated: false,
 };
 
 const authSlice = createSlice({
@@ -21,10 +22,12 @@ const authSlice = createSlice({
 
     login: (state, action) => {
       state.currentUser = action.payload;
+      state.isAuthenticated = true;
     },
 
     logout: (state) => {
       state.currentUser = null;
+      state.isAuthenticated = false;
     },
 
     updateProfile: (state, action) => {

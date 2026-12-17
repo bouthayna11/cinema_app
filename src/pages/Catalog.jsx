@@ -32,8 +32,8 @@ export default function Catalog({ type, title }) {
         <ShowRow title={`All ${title}`} shows={items} variant="play" />
       ) : (
         <p className="empty-state">
-          No {isMovie ? "movies" : "shows"} yet. Click &ldquo;
-          {isMovie ? "Add New Movie" : "Add New Show"}&rdquo; to create one.
+          No {isMovie ? "movies" : "shows"} yet. Click;
+          {isMovie ? "Add New Movie" : "Add New Show"}; to create one.
         </p>
       )}
 

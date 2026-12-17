@@ -48,7 +48,7 @@ export default function ShowRow({ title, shows = [], variant = "play" }) {
                                         className={`show-card-btn reminder-btn ${isReminded ? "active" : ""
                                             }`}
                                         onClick={(e) => {
-                                            e.stopPropagation();
+
                                             dispatch(toggleReminder(item.id));
                                         }}
                                     >
@@ -58,7 +58,7 @@ export default function ShowRow({ title, shows = [], variant = "play" }) {
                                     <button
                                         className="show-card-btn play-btn"
                                         onClick={(e) => {
-                                            e.stopPropagation();
+
 
                                             if (isComing) {
                                                 navigate(`/show/${item.id}?trailer=1`);
