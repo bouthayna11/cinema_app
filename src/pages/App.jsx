@@ -10,7 +10,8 @@ import Login from "./auth/Login";
 import Register from "./auth/Register";
 import ForgotPassword from "./auth/ForgotPassword";
 import ResetPassword from "./auth/ResetPassword";
-import privateRoute from "./auth/privateroute";
+import PrivateRoute from "./auth/privateroute";
+
 export default function App() {
   return (
     <div className="app">
@@ -21,10 +22,31 @@ export default function App() {
           path="/movies"
           element={<Catalog type="movie" title="Movies" />}
         />
-        <Route path="/my-list" element={<privateRoute><myList /></privateRoute>} />
+        <Route
+          path="/my-list"
+          element={
+            <PrivateRoute>
+              <MyList />
+            </PrivateRoute>
+          }
+        />
         <Route path="/search" element={<Search />} />
-        <Route path="/show/:id" element={<privateRoute><ShowDetail /></privateRoute>} />
-        <Route path="/profile" element={<privateRoute><Profile /></privateRoute>} />
+        <Route
+          path="/show/:id"
+          element={
+            <PrivateRoute>
+              <ShowDetail />
+            </PrivateRoute>
+          }
+        />
+        <Route
+          path="/profile"
+          element={
+            <PrivateRoute>
+              <Profile />
+            </PrivateRoute>
+          }
+        />
         <Route path="/login" element={<Login />} />
         <Route path="/register" element={<Register />} />
         <Route path="/forgot-password" element={<ForgotPassword />} />

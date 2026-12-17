@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { useDispatch } from "react-redux";
 import { addItem, updateItem } from "../store/catalogSlice";
+import PrivateRoute from "../pages/auth/privateroute";
 export default function CatalogFormModal({
   isOpen,
   mode = "add",
@@ -42,77 +43,78 @@ export default function CatalogFormModal({
     onClose();
   };
   return (
+    <PrivateRoute>
+      <div className="modal-backdrop" onClick={onClose}>
+        <div className="modal-panel" onClick={(e) => e.stopPropagation()}>
 
-    <div className="modal-backdrop" onClick={onClose}>
-      <div className="modal-panel" onClick={(e) => e.stopPropagation()}>
+          <h3>{mode === "edit" ? "Edit Item" : "Add New Item"}</h3>
 
-        <h3>{mode === "edit" ? "Edit Item" : "Add New Item"}</h3>
+          {error && <p className="error">{error}</p>}
 
-        {error && <p className="error">{error}</p>}
+          <form onSubmit={handleSubmit} className="auth-form">
 
-        <form onSubmit={handleSubmit} className="auth-form">
+            <label>Title</label>
+            <input
+              value={title}
+              onChange={(e) => setTitle(e.target.value)}
+              placeholder="Enter title"
+            />
 
-          <label>Title</label>
-          <input
-            value={title}
-            onChange={(e) => setTitle(e.target.value)}
-            placeholder="Enter title"
-          />
+            <label>Type</label>
+            <select value={type} onChange={(e) => setType(e.target.value)}>
+              <option value="movie">Movie</option>
+              <option value="show">Show</option>
+            </select>
 
-          <label>Type</label>
-          <select value={type} onChange={(e) => setType(e.target.value)}>
-            <option value="movie">Movie</option>
-            <option value="show">Show</option>
-          </select>
+            <label>Info / Genre</label>
+            <input
+              value={meta}
+              onChange={(e) => setMeta(e.target.value)}
+              placeholder="Action, Thriller..."
+            />
 
-          <label>Info / Genre</label>
-          <input
-            value={meta}
-            onChange={(e) => setMeta(e.target.value)}
-            placeholder="Action, Thriller..."
-          />
+            <label>Rating</label>
+            <input
+              value={rating}
+              onChange={(e) => setRating(e.target.value)}
+              placeholder="8.5 / 10"
+            />
 
-          <label>Rating</label>
-          <input
-            value={rating}
-            onChange={(e) => setRating(e.target.value)}
-            placeholder="8.5 / 10"
-          />
+            <label>Release Info</label>
+            <input
+              value={releaseInfo}
+              onChange={(e) => setReleaseInfo(e.target.value)}
+              placeholder="2025"
+            />
 
-          <label>Release Info</label>
-          <input
-            value={releaseInfo}
-            onChange={(e) => setReleaseInfo(e.target.value)}
-            placeholder="2025"
-          />
+            <label>Poster Image URL</label>
+            <input
+              value={imageUrl}
+              onChange={(e) => setImageUrl(e.target.value)}
+              placeholder="Image URL"
+            />
 
-          <label>Poster Image URL</label>
-          <input
-            value={imageUrl}
-            onChange={(e) => setImageUrl(e.target.value)}
-            placeholder="Image URL"
-          />
+            <label>Description</label>
+            <textarea
+              value={description}
+              onChange={(e) => setDescription(e.target.value)}
+              placeholder="Short description..."
+            />
 
-          <label>Description</label>
-          <textarea
-            value={description}
-            onChange={(e) => setDescription(e.target.value)}
-            placeholder="Short description..."
-          />
+            <div className="profile-actions">
+              <button type="submit">
+                {mode === "edit" ? "Save Changes" : "Add Item"}
+              </button>
 
-          <div className="profile-actions">
-            <button type="submit">
-              {mode === "edit" ? "Save Changes" : "Add Item"}
-            </button>
+              <button type="button" onClick={onClose}>
+                Cancel
+              </button>
+            </div>
 
-            <button type="button" onClick={onClose}>
-              Cancel
-            </button>
-          </div>
-
-        </form>
+          </form>
+        </div>
       </div>
-    </div>
+    </PrivateRoute>
   );
 
 }

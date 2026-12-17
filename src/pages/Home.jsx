@@ -5,7 +5,7 @@ import HeroBanner from "../components/HeroBanner";
 import ShowRow from "../components/ShowRow";
 import CatalogFormModal from "../components/CatalogFormModal";
 import { HERO_SHOW } from "../data/data";
-
+import PrivateRoute from "./auth/privateroute";
 export default function Home() {
   const items = useSelector((state) => state.catalog.items);
 

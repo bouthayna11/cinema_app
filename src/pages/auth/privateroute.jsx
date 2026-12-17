@@ -1,13 +1,13 @@
-import { Children } from "react";
-import { useSelector } from "react-redux";
 import { Navigate, useLocation } from "react-router-dom";
-export default function privateRoute({ Children }) {
-    const isAuthenticated = useSelector((state) => state.auth.isAuthenticated);
+import { useSelector } from "react-redux";
+
+export default function PrivateRoute({ children }) {
     const location = useLocation();
-    const navigate = useNavigate();
+    const isAuthenticated = useSelector((state) => state.auth.isAuthenticated);
+
     if (!isAuthenticated) {
-        return (
-            <Navigate to="/login" state={{ from: location }} replace />);
+        return <Navigate to="/login" state={{ from: location }} replace />;
     }
-    return Children;
+
+    return children;
 }
