@@ -1,55 +1,48 @@
 import { useState } from "react";
 import { useDispatch } from "react-redux";
 import { addItem, updateItem } from "../store/catalogSlice";
-
 export default function CatalogFormModal({
   isOpen,
   mode = "add",
   defaultType = "movie",
-  initialItem = null,
-  onClose,
+  initialItem,
+  onClose
 }) {
   const dispatch = useDispatch();
-
-  const [title, setTitle] = useState(initialItem?.title || "");
-  const [type, setType] = useState(initialItem?.type || defaultType);
+  const [title, setTitle] = useState(initialItem ? initialItem.title : "");
+  const [type, setType] = useState(initialItem ? initialItem.type : defaultType);
   const [meta, setMeta] = useState(initialItem?.meta || "");
   const [rating, setRating] = useState(initialItem?.rating || "");
   const [releaseInfo, setReleaseInfo] = useState(initialItem?.releaseInfo || "");
   const [imageUrl, setImageUrl] = useState(initialItem?.imageUrl || "");
   const [description, setDescription] = useState(initialItem?.description || "");
   const [error, setError] = useState("");
-
   if (!isOpen) return null;
-
   const handleSubmit = (e) => {
     e.preventDefault();
-
-    if (title.trim() === "") {
-      setError("Title is required.");
+    setError("");
+    if (!title.trim() === "") {
+      setError("Title is required");
       return;
     }
-
-    const item = {
+    const newItem = {
       title,
       type,
       meta,
       rating,
       releaseInfo,
       imageUrl,
-      description,
+      description
     };
-
     if (mode === "edit") {
-      dispatch(updateItem({ id: initialItem.id, ...item }));
+      dispatch(updateItem({ id: initialItem.id, ...newItem }));
     } else {
-      dispatch(addItem(item));
+      dispatch(addItem(newItem));
     }
-
     onClose();
   };
-
   return (
+
     <div className="modal-backdrop" onClick={onClose}>
       <div className="modal-panel" onClick={(e) => e.stopPropagation()}>
 
@@ -121,4 +114,5 @@ export default function CatalogFormModal({
       </div>
     </div>
   );
+
 }
