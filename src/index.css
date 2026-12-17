@@ -1434,3 +1434,190 @@ body {
     gap: 10px;
   }
 }
+
+/* =========================
+   SEARCH PAGE
+========================= */
+
+.search-page {
+  min-height: 100vh;
+  background: #141414;
+  color: white;
+}
+
+.search-container {
+  max-width: 1300px;
+  margin: auto;
+  padding: 45px 35px;
+}
+
+.search-heading {
+  font-size: 32px;
+  font-weight: 800;
+  margin-bottom: 8px;
+}
+
+.search-subtitle {
+  color: #aaa;
+  font-size: 15px;
+  margin-bottom: 30px;
+}
+
+/* Search Input */
+
+.search-bar-wrap {
+  margin-bottom: 40px;
+}
+
+.search-input-box {
+  display: flex;
+  align-items: center;
+  max-width: 650px;
+  height: 55px;
+  background: #252525;
+  border: 1px solid #444;
+  border-radius: 7px;
+  padding: 0 15px;
+  transition: 0.3s;
+}
+
+.search-input-box:focus-within {
+  border-color: #e50914;
+}
+
+.search-icon {
+  font-size: 25px;
+  color: #aaa;
+  margin-right: 12px;
+}
+
+.search-input {
+  flex: 1;
+  width: 100%;
+  background: transparent;
+  border: none;
+  outline: none;
+  color: white;
+  font-size: 15px;
+}
+
+.search-input::placeholder {
+  color: #888;
+}
+
+.clear-search {
+  background: transparent;
+  border: none;
+  color: white;
+  font-size: 17px;
+  cursor: pointer;
+}
+
+/* Category Filters */
+
+.search-filter-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 22px;
+}
+
+.search-filter-pills button {
+  background: #252525;
+  border: 1px solid #444;
+  color: #ddd;
+  padding: 10px 20px;
+  border-radius: 25px;
+  font-size: 14px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.search-filter-pills button:hover {
+  border-color: #e50914;
+  color: white;
+}
+
+.search-filter-pills button.active {
+  background: #e50914;
+  border-color: #e50914;
+  color: white;
+}
+
+/* Results */
+
+.search-results {
+  margin-top: 25px;
+}
+
+.search-results-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.search-results-heading h2 {
+  font-size: 21px;
+  font-weight: 700;
+}
+
+.search-results-heading span {
+  color: #aaa;
+  font-size: 13px;
+}
+
+/* Remove extra ShowRow spacing */
+
+.search-results .show-row {
+  padding: 0;
+}
+
+/* Empty State */
+
+.empty-state {
+  min-height: 250px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  color: #aaa;
+}
+
+.empty-state span {
+  font-size: 55px;
+  color: #e50914;
+  margin-bottom: 10px;
+}
+
+.empty-state h2 {
+  color: white;
+  font-size: 22px;
+  margin-bottom: 10px;
+}
+
+.empty-state p {
+  font-size: 14px;
+}
+
+/* Responsive */
+
+@media (max-width: 600px) {
+  .search-container {
+    padding: 30px 18px;
+  }
+
+  .search-heading {
+    font-size: 26px;
+  }
+
+  .search-filter-pills {
+    gap: 8px;
+  }
+
+  .search-filter-pills button {
+    padding: 9px 14px;
+    font-size: 12px;
+  }
+}
