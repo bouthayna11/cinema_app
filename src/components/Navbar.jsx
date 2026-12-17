@@ -1,17 +1,22 @@
-import { Link, NavLink, useNavigate } from "react-router-dom"
-import { useDispatch, useSelector } from "react-redux"
+import { Link, NavLink, useNavigate } from "react-router-dom";
+import { useDispatch, useSelector } from "react-redux";
 import { logout } from "../store/authSlice";
 
 export default function Navbar() {
     const currentUser = useSelector((state) => state.auth.currentUser);
     const dispatch = useDispatch();
     const navigate = useNavigate();
-    const handlelogout = () => {
+
+    const handleLogout = () => {
         dispatch(logout());
         navigate("/login");
-    }
-    const displayName = currentUser ? currentUser.username || currentUser.prenom : "profile";
+    };
+
+    const displayName = currentUser
+        ? currentUser.username || currentUser.prenom || "profile"
+        : "profile";
     const initialLetter = displayName.charAt(0).toUpperCase();
+
     return (
         <header className="navbar">
             <div className="nav-left">
