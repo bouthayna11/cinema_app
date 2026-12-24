@@ -89,17 +89,4 @@ Displays the account's security question (*"What is your favorite book?"*) with 
 - **Frontend:** HTML, CSS, JavaScript, React, React Router
 - **State Management:** Redux & Redux Toolkit (`react-redux`)
 - **Styling:** Custom CSS (`Figtree` and `Bricolage Grotesque` typography)
-- **Build Tool:** Vite
 
-## Getting Started
-
-```bash
-npm install
-npm run dev
-```
-
-To build for production:
-
-```bash
-npm run build
-```
