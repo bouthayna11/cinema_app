@@ -86,7 +86,7 @@ Displays the account's security question (*"What is your favorite book?"*) with 
 
 ## Tech Stack
 
-- **Frontend:** HTML, CSS, JavaScript, React, React Router (`HashRouter`)
+- **Frontend:** HTML, CSS, JavaScript, React, React Router
 - **State Management:** Redux & Redux Toolkit (`react-redux`)
 - **Styling:** Custom CSS (`Figtree` and `Bricolage Grotesque` typography)
 - **Build Tool:** Vite
