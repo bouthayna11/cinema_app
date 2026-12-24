@@ -1,19 +1,5 @@
-# Clap — Netflix-Style Streaming Web App
+# Clap — 
 
-**Clap** is a React and Redux Toolkit web application inspired by streaming platforms. It features a dark-themed interface, full catalog browsing with posters, search and category filtering, show/movie detail views, *My Netflix* (liked items & reminders), a profile & management dashboard, and complete authentication and password recovery flows.
-
-## Key Features
-
-- **Home & Hero Showcase:** Featured *Squid Game* hero banner with *Play* access, *Streaming Now* badge, *Add New Movie* / *Add New Show* shortcuts, and categorized rows (*Your Next Watch*, *Movies*, *Coming Soon*).
-- **Catalog Pages (`Shows` & `Movies`):** Dedicated grids with real poster artwork, `SERIES` / `MOVIE` corner badges, *Play* / *Play Trailer* buttons, and add-new actions.
-- **Search & Filter:** Real-time title search paired with filter pills (*All*, *Shows*, *Movies*, *Coming Soon*) and a live results count.
-- **Show & Movie Details:** Dedicated detail page (`/show/:id`) displaying the poster, rating, metadata, synopsis, video player toggle, and actions (*Play*, *Like*, *Remind Me*, *Modify*, *Delete*).
-- **My Netflix & Reminders:** Saved liked titles and reminded upcoming/favorite shows in one place.
-- **Profile & Management Dashboard:** User account details (*Edit Profile*, *Logout*) plus a *Manage Shows & Movies* panel to quickly add, modify, or delete catalog items.
-- **Catalog Management Modal:** Reusable modal for both creating and editing movies or shows.
-- **Authentication & Account Recovery:** Complete flows for *Sign Up* (with security question and answer), *Login*, *Forgot Password* (email lookup + security question verification), and *Reset Password*.
-
----
 
 ## Screenshots & Descriptions
 
