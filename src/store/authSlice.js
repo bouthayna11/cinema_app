@@ -9,7 +9,6 @@ const initialState = {
 const authSlice = createSlice({
   name: "auth",
   initialState,
-
   reducers: {
     register: (state, action) => {
       const newUser = {
