@@ -23,6 +23,7 @@ export default function ShowDetail() {
 
   const [isPlaying, setIsPlaying] = useState(false);
   const [isEditing, setIsEditing] = useState(false);
+  const [failedPosterId, setFailedPosterId] = useState(null);
 
   const show = items.find((item) => String(item.id) === String(id));
 
@@ -61,11 +62,23 @@ export default function ShowDetail() {
         <div className="detail-content">
 
           <div className="detail-poster-box">
-            <img
-              src={show.posterUrl || show.imageUrl}
-              alt={show.title}
-              className="detail-poster"
-            />
+            {(show.posterUrl || show.imageUrl) && failedPosterId !== show.id ? (
+              <img
+                src={show.posterUrl || show.imageUrl}
+                alt={show.title}
+                className="detail-poster"
+                referrerPolicy="no-referrer"
+                onError={() => setFailedPosterId(show.id)}
+              />
+            ) : (
+              <div className="show-card-placeholder detail-poster-placeholder">
+                <span className="show-card-badge">
+                  {show.badge || (isMovie ? "MOVIE" : "SERIES")}
+                </span>
+                <div className="placeholder-play">▶</div>
+                <p className="placeholder-title">{show.title}</p>
+              </div>
+            )}
           </div>
 
           <div className="detail-info">

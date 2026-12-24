@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useDispatch, useSelector } from "react-redux";
 import { toggleReminder } from "../store/catalogSlice";
@@ -5,6 +6,7 @@ import { toggleReminder } from "../store/catalogSlice";
 export default function ShowRow({ title, shows = [], variant = "play" }) {
     const navigate = useNavigate();
     const dispatch = useDispatch();
+    const [failedImages, setFailedImages] = useState({});
 
     const reminders = useSelector((state) => state.catalog.reminders);
 
@@ -19,6 +21,7 @@ export default function ShowRow({ title, shows = [], variant = "play" }) {
                     const isReminded = reminders.includes(item.id);
                     const isComing = item.category === "coming";
                     const image = item.posterUrl || item.imageUrl;
+                    const showFallback = !image || failedImages[item.id];
 
                     return (
                         <div
@@ -26,15 +29,32 @@ export default function ShowRow({ title, shows = [], variant = "play" }) {
                             className="show-card"
                             onClick={() => navigate(`/show/${item.id}`)}
                         >
-                            {image ? (
-                                <img
-                                    src={image}
-                                    alt={item.title}
-                                    className="show-card-img"
-                                />
+                            {!showFallback ? (
+                                <div className="show-card-media">
+                                    <img
+                                        src={image}
+                                        alt={item.title}
+                                        className="show-card-img"
+                                        loading="lazy"
+                                        referrerPolicy="no-referrer"
+                                        onError={() =>
+                                            setFailedImages((prev) => ({
+                                                ...prev,
+                                                [item.id]: true,
+                                            }))
+                                        }
+                                    />
+                                    <span className="show-card-badge">
+                                        {item.badge || (item.type === "movie" ? "MOVIE" : "SERIES")}
+                                    </span>
+                                </div>
                             ) : (
                                 <div className="show-card-placeholder">
-                                    <span>▶</span>
+                                    <span className="show-card-badge">
+                                        {item.badge || (item.type === "movie" ? "MOVIE" : "SERIES")}
+                                    </span>
+                                    <div className="placeholder-play">▶</div>
+                                    <p className="placeholder-title">{item.title}</p>
                                 </div>
                             )}
 
