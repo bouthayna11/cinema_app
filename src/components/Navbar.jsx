@@ -13,7 +13,7 @@ export default function Navbar() {
     };
 
     const displayName = currentUser
-        ? currentUser.username || currentUser.prenom || "profile"
+        ? currentUser.username || currentUser.prenom
         : "profile";
     const initialLetter = displayName.charAt(0).toUpperCase();
 
