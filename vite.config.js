@@ -2,7 +2,8 @@
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 
-export default defineConfig({
+// Uses '/' in dev so localhost:5173 works directly, and './' in build for GitHub Pages.
+export default defineConfig(({ command }) => ({
   plugins: [react()],
-  base: '/cinema_app/',
-})
+  base: command === 'build' ? './' : '/',
+}))
